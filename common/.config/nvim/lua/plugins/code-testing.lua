@@ -124,9 +124,9 @@ return {
         config = function()
             require("coverage").setup({
                 auto_load = true,
-                commands = true, -- Enable coverage commands
+                commands = true,                    -- Enable coverage commands
                 highlights = {
-                    covered = { fg = "#C3E88D" }, -- Green for covered lines
+                    covered = { fg = "#C3E88D" },   -- Green for covered lines
                     uncovered = { fg = "#F07178" }, -- Red for uncovered lines
                 },
                 signs = {

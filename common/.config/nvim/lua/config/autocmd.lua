@@ -13,11 +13,11 @@ if not vim.g.vscode then
     })
 end
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking text",
-    group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    desc = "Highlight yanked & pasted text",
+    group = vim.api.nvim_create_augroup("highlight-yank-put", { clear = true }),
     callback = function()
-        vim.hl.on_yank({
+        vim.hl.hl_op({
             higroup = "Visual", -- Highlight group to use
             timeout = 400, -- Duration in milliseconds
             on_visual = true, -- Highlight visual selections

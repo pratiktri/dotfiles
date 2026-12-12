@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
   "diagnostics.globals": ["vim", "Snacks", "MiniStatusline", "MiniPairs"],
-  "diagnostics.disable": ["deprecated", "undefined-doc-name"],
+  "diagnostics.disable": ["undefined-doc-name"],
   "runtime.version": "LuaJIT",
   "runtime.pathStrict": true,
   "workspace.library": ["${3rd}/luv/library"],

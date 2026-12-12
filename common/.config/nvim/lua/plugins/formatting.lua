@@ -40,14 +40,14 @@ return {
                 injected = { options = { ignore_errors = true } },
                 prettierd = {
                     env = {
-                        PRETTIERD_DEFAULT_CONFIG = vim.loop.os_homedir() .. "/.config/templates/.prettierrc",
+                        PRETTIERD_DEFAULT_CONFIG = vim.uv.os_homedir() .. "/.config/templates/.prettierrc",
                     },
                 },
                 shfmt = { prepend_args = { "-i", "4" } },
                 markdownlint = {
                     prepend_args = {
                         "--config",
-                        vim.loop.os_homedir() .. "/.config/templates/markdownlint.json",
+                        vim.uv.os_homedir() .. "/.config/templates/markdownlint.json",
                     },
                 },
             },

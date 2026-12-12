@@ -146,7 +146,7 @@ return {
             scratch = {
                 enabled = true,
                 ft = "markdown",
-                root = vim.loop.os_homedir() .. "/Code/journal/scratch",
+                root = vim.uv.os_homedir() .. "/Code/journal/scratch",
             },
             words = { enabled = true },
             zen = {
@@ -338,7 +338,7 @@ return {
                             end
 
                             -- LSP clients are rooted in the old project
-                            vim.lsp.stop_client(vim.lsp.get_clients())
+                            for _, c in ipairs(vim.lsp.get_clients()) do c:stop() end
                             Snacks.picker.actions.load_session(picker, item)
                         end,
                     })
@@ -388,7 +388,7 @@ return {
         "knubie/vim-kitty-navigator",
         enabled = function()
             -- Kitty isn't available on Windows
-            return vim.loop.os_uname().sysname ~= "Windows_NT"
+            return vim.uv.os_uname().sysname ~= "Windows_NT"
         end,
         keys = {
             { "<C-S-h>", "<cmd>KittyNavigateLeft<cr>" },

@@ -17,7 +17,7 @@ return {
 
             lint.linters.markdownlint.args = {
                 "--config",
-                vim.loop.os_homedir() .. "/.config/templates/markdownlint.json",
+                vim.uv.os_homedir() .. "/.config/templates/markdownlint.json",
                 "--",
             }
 

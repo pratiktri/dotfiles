@@ -106,7 +106,7 @@ return {
             --  a: Attaches to the test result (output)
             --  i: Jumps to the code of the test
             { "<leader>tt", function() require("neotest").run.run(vim.fn.expand("%")) end,                      desc = "Test: Run All Test in Current File" },
-            { "<leader>tT", function() require("neotest").run.run(vim.loop.cwd()) end,                          desc = "Test: Run All Test Files" },
+            { "<leader>tT", function() require("neotest").run.run(vim.uv.cwd()) end,                          desc = "Test: Run All Test Files" },
             { "<leader>tn", function() require("neotest").run.run() end,                                        desc = "Test: Run Nearest" },
             { "<leader>tR", function() require("neotest").run.run_last() end,                                   desc = "Test: Re-Run Last" },
             { "<leader>ts", function() require("neotest").run.stop() end,                                       desc = "Test: Stop" },

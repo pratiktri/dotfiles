@@ -34,9 +34,8 @@ require("lazy").setup({
             disabled_plugins = {
                 "gzip",
                 "tarPlugin",
-                "tohtml",
                 "tutor",
-                "zipPlugin",
+                "zip",
             },
         },
     },

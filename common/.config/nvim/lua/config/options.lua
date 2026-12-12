@@ -11,6 +11,9 @@ vim.opt.cursorline = true
 vim.opt.inccommand = "split" -- With :%s command, show the preview in a split instead of inline
 vim.opt.splitkeep = "screen"
 
+-- Snacks explorer opens directories instead
+vim.g.loaded_nvim_dir_plugin = 1
+
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
 

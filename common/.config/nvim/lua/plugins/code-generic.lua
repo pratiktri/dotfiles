@@ -298,24 +298,30 @@ return {
         config = function()
             require("nvim-treesitter-textobjects").setup({
                 select = {
-                    enable = true,
                     lookahead = true,
-                    keymaps = {
-                        ["aa"] = { query = "@parameter.outer", desc = "Select around the parameter" },
-                        ["ia"] = { query = "@parameter.inner", desc = "Select inside the parameter" },
-                        ["af"] = { query = "@function.outer", desc = "Select around the function" },
-                        ["if"] = { query = "@function.inner", desc = "Select inside of the function" },
-                        ["ac"] = { query = "@class.outer", desc = "Select around the class" },
-                        ["ic"] = { query = "@class.inner", desc = "Select inside of the class" },
-                        ["al"] = { query = "@loop.outer", desc = "Select around the loop" },
-                        ["il"] = { query = "@loop.inner", desc = "Select inside of the loop" },
-                        ["as"] = { query = "@local.scope", query_group = "locals", desc = "Select around the scope" },
-                    },
                 },
                 move = {
                     set_jumps = true,
                 },
             })
+
+            -- Loops on `o` like `]o`: 0.13 has builtin `al`/`il`; `as` stays the builtin sentence
+            local select = require("nvim-treesitter-textobjects.select")
+            local select_maps = {
+                aa = { "@parameter.outer", "Select around the parameter" },
+                ia = { "@parameter.inner", "Select inside the parameter" },
+                af = { "@function.outer", "Select around the function" },
+                ["if"] = { "@function.inner", "Select inside of the function" },
+                ac = { "@class.outer", "Select around the class" },
+                ic = { "@class.inner", "Select inside of the class" },
+                ao = { "@loop.outer", "Select around the loop" },
+                io = { "@loop.inner", "Select inside of the loop" },
+            }
+            for lhs, map in pairs(select_maps) do
+                vim.keymap.set({ "x", "o" }, lhs, function()
+                    select.select_textobject(map[1], "textobjects")
+                end, { desc = map[2] })
+            end
 
             local move = require("nvim-treesitter-textobjects.move")
 

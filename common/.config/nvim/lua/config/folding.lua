@@ -45,19 +45,55 @@ local function ts_line_chunks(lnum)
     return chunks
 end
 
+-- Cuts {text} to at most {max} display cells
+local function truncate(text, max)
+    local out, width = {}, 0
+    for _, char in ipairs(vim.fn.split(text, "\\zs")) do
+        local char_width = vim.fn.strdisplaywidth(char)
+        if width + char_width > max then
+            break
+        end
+        out[#out + 1] = char
+        width = width + char_width
+    end
+    return table.concat(out), width
+end
+
 -- First folded line, highlighted, plus `󰇘 󰁂 <lines> <percent>%`
 vim.o.foldtext = function()
     local text = vim.lsp.foldtext()
     if type(text) == "string" then
         text = ts_line_chunks(vim.v.foldstart)
-    else
-        -- Copy: the LSP returns its cached chunks, appending would grow them on every redraw
-        text = vim.list_extend({}, text)
     end
     local lines = vim.v.foldend - vim.v.foldstart
     local percent = lines / vim.api.nvim_buf_line_count(0) * 100
-    table.insert(text, { (" 󰇘 󰁂 %d %d%%"):format(lines, percent), "MoreMsg" })
-    return text
+    local suffix = (" 󰇘 󰁂 %d %d%%"):format(lines, percent)
+    local suffix_width = vim.fn.strdisplaywidth(suffix)
+
+    -- Right edge: `textwidth` like ufo, or the window's text area when it's 0
+    local win = vim.api.nvim_get_current_win()
+    local right = vim.api.nvim_win_get_width(win) - vim.fn.getwininfo(win)[1].textoff
+    if vim.bo.textwidth > 0 then
+        right = math.min(right, vim.bo.textwidth)
+    end
+
+    -- Long lines are cut so the suffix always stays visible
+    local chunks, width = {}, 0
+    for _, chunk in ipairs(text) do
+        local chunk_width = vim.fn.strdisplaywidth(chunk[1])
+        if width + chunk_width > right - suffix_width then
+            local cut, cut_width = truncate(chunk[1], right - suffix_width - width)
+            chunks[#chunks + 1] = { cut, chunk[2] }
+            width = width + cut_width
+            break
+        end
+        chunks[#chunks + 1] = chunk
+        width = width + chunk_width
+    end
+
+    chunks[#chunks + 1] = { (" "):rep(math.max(right - width - suffix_width, 0)) }
+    chunks[#chunks + 1] = { suffix, "MoreMsg" }
+    return chunks
 end
 
 -- Signs, fold column, then right-aligned line numbers; wrapped lines get no number

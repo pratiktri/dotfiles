@@ -56,7 +56,16 @@ vim.keymap.set({ "n", "v" }, "<leader>xb", save_and_close_buffer, { desc = "Save
 vim.keymap.set("n", "<leader>xt", "<cmd>tabclose<cr>", { desc = "Close current tab" })
 
 -- Clear searches
-vim.keymap.set({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and clear hlsearch" })
+vim.keymap.set({ "i", "n" }, "<Esc>", function()
+    vim.cmd.nohlsearch()
+    if vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
+        -- Keeps multicursors: leaving Insert mode shouldn't drop them
+        vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+        return
+    end
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    vim.cmd.diffupdate()
+end, { desc = "Escape, clear hlsearch and multicursors" })
 
 local diagnostic_goto = function(next, severity)
     severity = severity and vim.diagnostic.severity[severity] or nil

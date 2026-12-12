@@ -21,9 +21,6 @@ inoremap <Down>  <ESC>:echoe "Use j"<CR>
 " Ctrl+Backspace to add an undo-point and delete last word
 imap <C-BS> <C-g>u<C-w>
 
-" Unbind some useless/annoying default key bindings.
-nmap Q <Nop>
-
 " Center the cursor when moving through document
 nnoremap <C-d> <C-d>zz
 nnoremap <C-u> <C-u>zz

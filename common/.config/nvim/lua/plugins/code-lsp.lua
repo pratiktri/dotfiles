@@ -125,19 +125,4 @@ return {
             require("nvim-ts-autotag").setup()
         end,
     },
-
-    -- Highlight colors
-    {
-        "brenoprata10/nvim-highlight-colors",
-        config = function()
-            require("nvim-highlight-colors").setup({
-                enable_tailwind = true,
-                render = "virtual",
-                virtual_symbol_position = "eow",
-                virtual_symbol_prefix = " ",
-                virtual_symbol_suffix = "",
-                exclude_filetypes = { "bigfile" },
-            })
-        end,
-    },
 }

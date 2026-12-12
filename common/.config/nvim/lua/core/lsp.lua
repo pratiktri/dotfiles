@@ -40,6 +40,9 @@ vim.diagnostic.config({
     },
 })
 
+-- Colour swatch before colours the LSP reports, such as hex codes in CSS
+vim.lsp.document_color.enable(true, nil, { style = "virtual" })
+
 -- Dim inlay hints
 vim.api.nvim_set_hl(0, "LspInlayHint", { fg = "#5c7086", bg = "NONE" })
 

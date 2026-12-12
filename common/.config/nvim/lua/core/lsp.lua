@@ -65,6 +65,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         map("<F2>", vim.lsp.buf.rename, "Rename Symbol")
+        map("gd", vim.lsp.buf.definition, "Goto Definition")
         map("gD", vim.lsp.buf.declaration, "Goto Declaration")
 
         -- LspSaga

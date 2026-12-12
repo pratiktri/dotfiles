@@ -115,6 +115,35 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
             end, "Toggle Inlay Hints")
         end
+
+        -- Prefer LSP folding ranges over treesitter
+        if client and client:supports_method("textDocument/foldingRange") then
+            vim.b[event.buf].lsp_folding = true
+            for _, win in ipairs(vim.fn.win_findbuf(event.buf)) do
+                vim.wo[win][0].foldexpr = vim.lsp.foldexpr
+            end
+        end
+    end,
+})
+
+vim.api.nvim_create_autocmd("LspNotify", {
+    desc = "Fold imports when a file opens",
+    group = vim.api.nvim_create_augroup("lsp-fold-imports", { clear = true }),
+    callback = function(ev)
+        local win = vim.fn.bufwinid(ev.buf)
+        if ev.data.method ~= "textDocument/didOpen" or win == -1 or not vim.b[ev.buf].lsp_folding then
+            return
+        end
+        -- LSP folding starts on the first `foldexpr` call, otherwise only after the next redraw
+        vim.api.nvim_win_call(win, function()
+            vim.lsp.foldexpr(1)
+        end)
+        -- Runs after the folding start, which `foldexpr` schedules
+        vim.schedule(function()
+            if vim.api.nvim_win_is_valid(win) then
+                vim.lsp.foldclose("imports", win)
+            end
+        end)
     end,
 })
 

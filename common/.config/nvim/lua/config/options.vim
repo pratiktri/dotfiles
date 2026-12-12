@@ -30,7 +30,7 @@ set viewoptions-=options
 set nolangremap             " Do not use non-English keyboards to define keymaps
 set list                    " Show tabs as >, trailing spaces as -, non-breakable space as +
 set signcolumn=yes          " Always show the signs column (before line number column)
-set scrolloff=10            " Cursor always at middle of the screen
+set scrolloff=10            " Keep 10 lines visible above & below the cursor
 set sidescrolloff=10
 set updatetime=200          " No typing for this millisec -> write to swap file
 set timeoutlen=300          " Multiple keys in keymaps must be pressed in these millisecs

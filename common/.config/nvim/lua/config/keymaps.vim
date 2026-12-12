@@ -21,23 +21,6 @@ inoremap <Down>  <ESC>:echoe "Use j"<CR>
 " Ctrl+Backspace to add an undo-point and delete last word
 imap <C-BS> <C-g>u<C-w>
 
-" Center the cursor when moving through document
-nnoremap <C-d> <C-d>zz
-nnoremap <C-u> <C-u>zz
-nnoremap g; g;zz
-nnoremap g, g,zz
-nnoremap gv gvzz
-nnoremap <C-o> <C-o>zz
-nnoremap <C-i> <C-i>zz
-nnoremap ]s ]szz
-nnoremap n nzzzv
-nnoremap N Nzzzv
-nnoremap G Gzz
-nnoremap g* g*zz
-nnoremap g# g#zz
-nnoremap * *zzv
-nnoremap # #zzv
-
 " Move visually selected lines around with J & K
 vnoremap J :m '>+1<CR>gv=gv
 vnoremap K :m '<-2<CR>gv=gv
@@ -70,8 +53,8 @@ nnoremap [b :bprevious<CR>
 nnoremap <leader>bx :bd<CR>
 
 " Navigate Quickfix
-nnoremap [q :cprev<CR>zz
-nnoremap ]q :cnext<CR>zz
+nnoremap [q :cprev<CR>
+nnoremap ]q :cnext<CR>
 
 " Resize window using <ctrl> arrow keys
 nnoremap <C-Up> :resize +2<CR>

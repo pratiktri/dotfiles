@@ -71,7 +71,6 @@ local diagnostic_goto = function(next, severity)
     severity = severity and vim.diagnostic.severity[severity] or nil
     return function()
         vim.diagnostic.jump({ count = next and 1 or -1, severity = severity, float = true })
-        vim.cmd("normal! zz")
     end
 end
 vim.keymap.set("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
@@ -80,12 +79,8 @@ vim.keymap.set("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" 
 vim.keymap.set("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
 vim.keymap.set("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
 vim.keymap.set("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
-vim.keymap.set("n", "]q", "<cmd>cnext<cr>zz", { desc = "Quickfix: Next" })
-vim.keymap.set("n", "[q", "<cmd>cprev<cr>zz", { desc = "Quickfix: Previous" })
+vim.keymap.set("n", "]q", "<cmd>cnext<cr>", { desc = "Quickfix: Next" })
+vim.keymap.set("n", "[q", "<cmd>cprev<cr>", { desc = "Quickfix: Previous" })
 vim.keymap.set("n", "<leader>cq", function()
     vim.diagnostic.setqflist()
 end, { desc = "Project Diagnostics -> Quickfix" })
-
--- Center cursor
-vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result" })
-vim.keymap.set("n", "N", "Nzzzv", { desc = "Prev search result" })

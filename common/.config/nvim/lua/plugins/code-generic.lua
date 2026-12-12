@@ -114,7 +114,6 @@ return {
             { "<leader>dd", "<cmd>Trouble file_hints toggle focus=true<cr>", desc = "Trouble: File Diagnostics" },
             { "<leader>dw", "<cmd>Trouble project_warnings toggle focus=true<cr>", desc = "Trouble: List Project Diagnostics" },
             { "<leader>dq", "<cmd>Trouble quickfix toggle focus=true<cr>", desc = "Trouble: Quickfix List" },
-            { "gr", "<cmd>Trouble lsp_references toggle focus=true<cr>", desc = "Goto References" },
         },
     },
 

@@ -55,6 +55,11 @@ vim.keymap.set({ "n", "v" }, "<leader>xb", save_and_close_buffer, { desc = "Save
 
 vim.keymap.set("n", "<leader>xt", "<cmd>tabclose<cr>", { desc = "Close current tab" })
 
+vim.keymap.set("n", "<leader>u", function()
+    vim.cmd.packadd("nvim.undotree")
+    vim.cmd.Undotree()
+end, { desc = "Toggle Undotree panel" })
+
 -- Clear searches
 vim.keymap.set({ "i", "n" }, "<Esc>", function()
     vim.cmd.nohlsearch()

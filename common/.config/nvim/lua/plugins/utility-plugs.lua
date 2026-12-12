@@ -423,14 +423,6 @@ return {
         end,
     },
 
-    -- Display undotree
-    {
-        "mbbill/undotree",
-        keys = {
-            { "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Toggle Undotree panel" },
-        },
-    },
-
     {
         "folke/which-key.nvim",
         opts = {

@@ -465,4 +465,11 @@ return {
             dir = vim.fn.expand(vim.fn.stdpath("config") .. "/sessions/"),
         },
     },
+
+    {
+        "matthandzel/taskwarrior.nvim",
+        config = function()
+            require("taskwarrior").setup()
+        end,
+    }
 }

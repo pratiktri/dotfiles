@@ -53,10 +53,10 @@ return {
             end
         end,
         keys = {
-            { "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", desc = "Toggle buffer-pin" },
+            { "<leader>bp", "<Cmd>BufferLineTogglePin<CR>",   desc = "Toggle buffer-pin" },
             { "<leader>xo", "<Cmd>BufferLineCloseOthers<CR>", desc = "Close other buffers" },
-            { "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev buffer" },
-            { "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+            { "[b",         "<cmd>BufferLineCyclePrev<cr>",   desc = "Prev buffer" },
+            { "]b",         "<cmd>BufferLineCycleNext<cr>",   desc = "Next buffer" },
         },
     },
 

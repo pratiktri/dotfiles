@@ -15,7 +15,7 @@ return {
                     "--with-filename",
                     "--line-number",
                     "--column",
-                    "--hidden", -- adds dotfiles
+                    "--hidden",     -- adds dotfiles
                     "--glob=!.git", -- exclude .git directory
                     "--glob=!target",
                     "--glob=!node_modules",
@@ -111,9 +111,9 @@ return {
             },
         },
         keys = {
-            { "<leader>dd", "<cmd>Trouble file_hints toggle focus=true<cr>", desc = "Trouble: File Diagnostics" },
+            { "<leader>dd", "<cmd>Trouble file_hints toggle focus=true<cr>",       desc = "Trouble: File Diagnostics" },
             { "<leader>dw", "<cmd>Trouble project_warnings toggle focus=true<cr>", desc = "Trouble: List Project Diagnostics" },
-            { "<leader>dq", "<cmd>Trouble quickfix toggle focus=true<cr>", desc = "Trouble: Quickfix List" },
+            { "<leader>dq", "<cmd>Trouble quickfix toggle focus=true<cr>",         desc = "Trouble: Quickfix List" },
         },
     },
 

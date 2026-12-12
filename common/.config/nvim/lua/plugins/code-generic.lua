@@ -162,7 +162,7 @@ return {
     },
 
     {
-        "hasansujon786/nvim-navbuddy",
+        "SmiteshP/nvim-navbuddy",
         dependencies = {
             "SmiteshP/nvim-navic",
             "MunifTanjim/nui.nvim",

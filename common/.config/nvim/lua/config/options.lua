@@ -20,6 +20,13 @@ vim.g.markdown_recommended_style = 0
 vim.g.have_nerd_font = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
--- WARN: Hides all nvim-navbuddy deprecation warnings
+-- WARN: Hides deprecation warnings raised from nvim-navbuddy & nvim-navic only
+local deprecate = vim.deprecate
 ---@diagnostic disable-next-line: duplicate-set-field
-vim.deprecate = function() end
+vim.deprecate = function(...)
+    local trace = debug.traceback()
+    if trace:find("nvim%-navbuddy") or trace:find("nvim%-navic") then
+        return
+    end
+    return deprecate(...)
+end

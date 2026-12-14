@@ -3,8 +3,9 @@ return {
     -- Taken from LazyVim
     {
         "nvim-neotest/neotest",
+        commit = "27bf921498043f7ecd821d6db68d05de244bbd02",
         dependencies = {
-            "nvim-neotest/nvim-nio",
+            { "nvim-neotest/nvim-nio", commit = "edcc181a875301dd21840189aa2f2f9ad69fc172" },
             "nvim-lua/plenary.nvim",
             "nvim-treesitter/nvim-treesitter",
 
@@ -119,6 +120,7 @@ return {
 
     {
         "andythigpen/nvim-coverage",
+        commit = "a939e425e363319d952a6c35fb3f38b34041ded2",
         dependencies = { "nvim-lua/plenary.nvim" },
         event = "VeryLazy",
         config = function()

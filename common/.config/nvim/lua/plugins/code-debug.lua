@@ -1,10 +1,11 @@
 return {
     {
         "mfussenegger/nvim-dap",
+        commit = "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
         dependencies = {
-            "rcarriga/nvim-dap-ui",
+            { "rcarriga/nvim-dap-ui", commit = "cc9dd33aade7f20bae414d0cba163bc60d4d4b43" },
             "nvim-neotest/nvim-nio",
-            "theHamsta/nvim-dap-virtual-text",
+            { "theHamsta/nvim-dap-virtual-text", commit = "fbdb48c2ed45f4a8293d0d483f7730d24467ccb6" },
         },
         config = function()
             local dap = require("dap")

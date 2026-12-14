@@ -2,9 +2,10 @@ return {
     -- Better fugitive: neogit
     {
         "NeogitOrg/neogit",
+        commit = "cfc6900807fdd7b0da77dfdb4ecba8a3cb06ed9e",
         dependencies = {
-            "nvim-lua/plenary.nvim",
-            "sindrets/diffview.nvim",
+            { "nvim-lua/plenary.nvim", commit = "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+            { "sindrets/diffview.nvim", commit = "4516612fe98ff56ae0415a259ff6361a89419b0a" },
         },
         config = function()
             local neogit = require("neogit")
@@ -25,6 +26,7 @@ return {
     -- Adds git related signs to the gutter, as well as utilities for managing changes
     {
         "lewis6991/gitsigns.nvim",
+        commit = "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
         opts = {
             -- See `:help gitsigns.txt`
             signs = {

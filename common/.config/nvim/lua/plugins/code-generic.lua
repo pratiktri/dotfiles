@@ -1,8 +1,9 @@
 return {
-    { "tpope/vim-repeat" },
+    { "tpope/vim-repeat", commit = "65846025c15494983dafe5e3b46c8f88ab2e9635" },
 
     {
         "folke/todo-comments.nvim",
+        commit = "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
         event = "VimEnter",
         dependencies = { "nvim-lua/plenary.nvim" },
         config = true,
@@ -67,6 +68,7 @@ return {
 
     {
         "folke/trouble.nvim",
+        commit = "2013559c707ee997a205b29fb21cdde058bb9ad7",
         cmd = "Trouble",
         dependencies = { "nvim-tree/nvim-web-devicons" },
         opts = {
@@ -119,6 +121,7 @@ return {
 
     {
         "nvimdev/lspsaga.nvim",
+        commit = "509a0f9ff1f9f976cdab2744393af4a265dca7d5",
         event = { "FileType" },
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
@@ -163,8 +166,9 @@ return {
 
     {
         "SmiteshP/nvim-navbuddy",
+        commit = "6ad04b7269d6f3f8f6c1aa044af39c23dc3ceaac",
         dependencies = {
-            "SmiteshP/nvim-navic",
+            { "SmiteshP/nvim-navic", commit = "455808fd0fae06e6d70fadfd61432275db8f34ce" },
             "MunifTanjim/nui.nvim",
         },
         config = function()
@@ -208,6 +212,7 @@ return {
     -- Treesitter
     {
         "nvim-treesitter/nvim-treesitter",
+        commit = "194492ac65136f5ad94e1815624cc8c2c59851c1",
         branch = "main",
         lazy = false,
         build = ":TSUpdate",
@@ -290,6 +295,7 @@ return {
 
     {
         "nvim-treesitter/nvim-treesitter-textobjects",
+        commit = "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
         branch = "main",
         config = function()
             require("nvim-treesitter-textobjects").setup({

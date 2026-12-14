@@ -27,7 +27,10 @@ require("config.folding")
 require("config.keymaps")
 
 require("lazy").setup({
-    spec = { { import = "plugins" } },
+    spec = {
+        { "folke/lazy.nvim", commit = "85c7ff3711b730b4030d03144f6db6375044ae82" }, -- v11.17.5, the `stable` tag
+        { import = "plugins" },
+    },
     checker = { notify = false },
     change_detection = { notify = false },
     performance = {

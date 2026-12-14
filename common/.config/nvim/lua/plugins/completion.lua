@@ -1,16 +1,14 @@
 return {
     {
         "saghen/blink.cmp",
+        commit = "78336bc89ee5365633bcf754d93df01678b5c08f", -- v1.10.2: the pre-built binary download needs a release tag
         event = "InsertEnter",
         dependencies = {
             -- Adds common snippets written in VS Code format
             -- Examples: https://github.com/rafamadriz/friendly-snippets/tree/main/snippets
-            "rafamadriz/friendly-snippets",
-            "disrupted/blink-cmp-conventional-commits",
+            { "rafamadriz/friendly-snippets", commit = "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
+            { "disrupted/blink-cmp-conventional-commits", commit = "28f46593ef5e03ba7525bdf6075be0c56c6ceb55" },
         },
-
-        -- use a release tag to download pre-built binaries
-        version = "1.*",
 
         opts_extend = {
             "sources.completion.enabled_providers",

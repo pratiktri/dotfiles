@@ -2,8 +2,8 @@ return {
 
     -- mini.nvim: Collection of various small independent plugins/modules
     {
-        "echasnovski/mini.nvim",
-        version = false,
+        "nvim-mini/mini.nvim",
+        commit = "074335cd1d1877d67b4458c3b6a149bb606bfe75",
         config = function()
             require("mini.pairs").setup({
                 modes = { insert = true, command = false, terminal = false },
@@ -95,6 +95,7 @@ return {
     -- Various Quality of Life plugins into one
     {
         "folke/snacks.nvim",
+        commit = "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
         priority = 1000,
         lazy = false,
         opts = {
@@ -383,6 +384,7 @@ return {
     -- Navigate between NVIM & kitty splits
     {
         "knubie/vim-kitty-navigator",
+        commit = "c40c7d6181fa44fade771980952c60c1d89c28ea",
         enabled = function()
             -- Kitty isn't available on Windows
             return vim.uv.os_uname().sysname ~= "Windows_NT"
@@ -398,10 +400,10 @@ return {
     -- Open Kitty terminal scrollback as buffer
     {
         "mikesmithgh/kitty-scrollback.nvim",
+        commit = "3b0eba29a82f703c44093a91d0ccdc523dabe298", -- v4.3.6
         lazy = true,
         cmd = { "KittyScrollbackGenerateKittens", "KittyScrollbackCheckHealth" },
         event = { "User KittyScrollbackLaunch" },
-        version = "^4.0.0",
         config = function()
             require("kitty-scrollback").setup({
                 -- Global options: first element, no key
@@ -417,6 +419,7 @@ return {
     -- Changes the Nvim root to git root
     {
         "airblade/vim-rooter",
+        commit = "51402fb77c4d6ae94994e37dc7ca13bec8f4afcc",
         config = function()
             vim.g.rooter_cd_cmd = "tcd" -- Use tcd command to change the root
             vim.g.rooter_patterns = { ".git" }
@@ -425,6 +428,7 @@ return {
 
     {
         "folke/which-key.nvim",
+        commit = "3aab2147e74890957785941f0c1ad87d0a44c15a",
         opts = {
             delay = 450,
             preset = "helix",
@@ -459,6 +463,7 @@ return {
     -- TIP: autocmd to autoload sessions at: ../config/autocmd.lua
     {
         "folke/persistence.nvim",
+        commit = "b20b2a7887bd39c1a356980b45e03250f3dce49c",
         event = "BufReadPre",
         opts = {
             -- ~/.config/nvim/sessions/
@@ -468,6 +473,7 @@ return {
 
     {
         "matthandzel/taskwarrior.nvim",
+        commit = "8dce054ed836b540e399ddfa41cd4b39f45e9ca6",
         config = function()
             require("taskwarrior").setup()
         end,

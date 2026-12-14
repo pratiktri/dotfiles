@@ -1,9 +1,11 @@
 return {
     {
         "neovim/nvim-lspconfig",
+        commit = "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
         dependencies = {
             {
                 "mason-org/mason.nvim",
+                commit = "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
                 config = true,
                 opts = { PATH = "append" },
             },
@@ -26,8 +28,8 @@ return {
     -- Rust
     {
         "mrcjkb/rustaceanvim",
+        commit = "f69c85a955b9a83d495e3dc8d43adb6364a0b765", -- v8.0.5
         ft = { "toml", "rust" },
-        version = "^8",
         lazy = false,
         init = function()
             vim.g.rustaceanvim = {
@@ -99,8 +101,8 @@ return {
     },
     {
         "saecki/crates.nvim",
+        commit = "afcd1cc3eeceb5783676fc8464389b9216a29d05", -- v0.7.1, the `stable` tag
         event = { "BufRead Cargo.toml" },
-        tag = "stable",
         opts = {
             completion = {
                 crates = {
@@ -121,6 +123,7 @@ return {
     -- Automatically add closing tags for HTML and JSX
     {
         "windwp/nvim-ts-autotag",
+        commit = "d7220b55e16ed3c04e88086256def5d282429493",
         config = function()
             require("nvim-ts-autotag").setup()
         end,

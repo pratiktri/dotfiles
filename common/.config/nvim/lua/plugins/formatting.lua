@@ -1,6 +1,7 @@
 return {
     {
         "stevearc/conform.nvim",
+        commit = "d016443b1275c990cb7b278777e1129ee403191f",
         event = { "BufWritePre" },
         cmd = { "ConformInfo" },
         opts = {

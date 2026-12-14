@@ -1,6 +1,7 @@
 return {
     {
         "mfussenegger/nvim-lint",
+        commit = "232133d6aac0863e839abd81260c37da4c03f051",
         lazy = true,
         event = { "BufReadPre", "BufNewFile" },
         config = function()

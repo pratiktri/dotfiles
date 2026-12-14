@@ -1,12 +1,13 @@
 return {
     -- icons
-    "nvim-tree/nvim-web-devicons",
+    { "nvim-tree/nvim-web-devicons", commit = "ff24e6b2dca4468aceb55418aa6938273dadb8eb" },
 
     -- ui components
-    "MunifTanjim/nui.nvim",
+    { "MunifTanjim/nui.nvim", commit = "10fc361835c856ba4233ef5ea135b919bf3dce97" },
 
     {
         "projekt0n/github-nvim-theme",
+        commit = "c106c9472154d6b2c74b74565616b877ae8ed31d",
         priority = 1000,
         config = function()
             require("github-theme").setup({
@@ -25,6 +26,7 @@ return {
     -- Show buffers like VS Code tabs
     {
         "akinsho/bufferline.nvim",
+        commit = "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3",
         event = "VeryLazy",
         opts = {
             options = {
@@ -63,6 +65,7 @@ return {
     -- Completely replaces the UI for messages, cmdline and the popupmenu.
     {
         "folke/noice.nvim",
+        commit = "7bfd942445fb63089b59f97ca487d605e715f155",
         event = "VeryLazy",
         dependencies = {
             "MunifTanjim/nui.nvim",

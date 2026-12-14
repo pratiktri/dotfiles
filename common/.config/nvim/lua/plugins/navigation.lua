@@ -1,6 +1,7 @@
 return {
     {
         "unblevable/quick-scope",
+        commit = "6cee1d9e0b9ac0fbffeb538d4a5ba9f5628fabbc",
         init = function()
             vim.g.qs_highlight_on_keys = { "f", "F", "t", "T" }
 

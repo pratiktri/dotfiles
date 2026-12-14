@@ -2,6 +2,7 @@ return {
     -- Render Markdown on Neovim
     {
         "MeanderingProgrammer/render-markdown.nvim",
+        commit = "d0eec75532054052517b493f70d9e804fb40a35c",
         opts = {
             latex = { enabled = false },
             preset = "obsidian",
@@ -45,6 +46,7 @@ return {
 
     {
         "bullets-vim/bullets.vim",
+        commit = "81570b98ca44b4100b3ddcf8d9ca74b9a9b0c884",
         ft = { "markdown", "text", "gitcommit", "scratch" },
         config = function()
             vim.g.bullets_enabled_file_types = {
@@ -65,6 +67,7 @@ return {
     -- Paste clipboard image to markdown files
     {
         "HakonHarnes/img-clip.nvim",
+        commit = "99848daf801789dbebe2192b475eb887d375002c",
         event = "VeryLazy",
         opts = {
             default = {
